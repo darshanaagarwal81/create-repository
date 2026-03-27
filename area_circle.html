@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Area of Circle</title>
+</head>
+<body>
+
+    <h3>Area of Circle</h3>
+
+    <input type="number" id="radius" placeholder="Enter radius">
+    <div class="
+    "></div>
+    <button onclick="calculate()">Calculate</button>
+
+    <p id="output"></p>
+
+    <script>
+        function calculate() {
+            let r = document.getElementById("radius").value;
+
+            fetch("http://127.0.0.1:5000/area?r=" + r)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("output").innerText =
+                        "Area of Circle = " + data.area;
+                })
+                .catch(error => {
+                    document.getElementById("output").innerText =
+                        "Error connecting to API";
+                });
+        }
+    </script>
+
+</body>
+</html>
